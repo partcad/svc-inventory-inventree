@@ -8,7 +8,7 @@ made for `//pub/svc/inventory/inventree` in the public index:
 * **`:purchasing`** is the vendors InvenTree knows, at the prices it has for them. An order is a
   purchase order in InvenTree, left for you to review and send.
 
-Both are one script, `inventree.py`, over [InvenTree's API](https://docs.inventree.org/en/stable/api/). They need PartCAD 0.10.148 or
+Both are one script, `inventree.py`, over [InvenTree's API](https://docs.inventree.org/en/stable/api/). They need PartCAD 0.10.149 or
 newer.
 
 ## Setting it up
