@@ -1,0 +1,108 @@
+# PartCAD package: InvenTree, as two suppliers.
+#
+# Published as //pub/svc/inventory/inventree. 'stock' is what InvenTree has on the shelf:
+# a part comes from there when enough of it is there and free. 'purchasing' is
+# the vendors InvenTree buys from, at the prices it has for them, and an order is a
+# purchase order in InvenTree. Both are one script, inventree.py, told apart by 'role',
+# asking InvenTree's API with credentials of the user's own. What they answer PartCAD
+# is worked out by PartCAD's toolkit for inventory systems, 'partcad_inventory'.
+# See the README.
+name: //pub/svc/inventory/inventree
+
+desc: |
+  InvenTree as a supplier: parts already on your shelves are found there first,
+  counted as free or at the cost InvenTree has for them, and removed from stock
+  when you order; and what is not on them is quoted at your vendors' prices in
+  InvenTree, and ordered as a purchase order there.
+url: https://inventree.org
+
+# The first PartCAD with 'partcad_inventory', which this is built on.
+partcad: ">=0.10.148"
+
+manufacturable: false
+
+docs:
+  name: InvenTree for PartCAD
+  usage: |
+    ```shell
+    pc login //pub/svc/inventory/inventree:stock
+    pc supply find --provider //pub/svc/inventory/inventree:stock :my-part#10
+    pc supply quote --provider //pub/svc/inventory/inventree:purchasing :my-part#10
+    ```
+
+suppliers:
+  stock:
+  purchasing:
+
+providers:
+  stock:
+    type: store
+    path: inventree.py
+    desc: What InvenTree has in stock. Has a part only when enough of it is there and free.
+    parameters:
+      role:
+        type: string
+        enum: [stock]
+        default: stock
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your InvenTree, such as https://inventree.example.com. Set by 'pc login', or
+          INVENTREE_API_HOST.
+      token:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          An API token of your InvenTree user. Set by 'pc login', or INVENTREE_API_TOKEN. Never set it in a
+          package.
+      location:
+        type: string
+        default: ""
+        desc: >-
+          Take from here alone: a stock location, by its name or its path ('Garage/Shelf A'), and what is inside it. Anywhere
+          unless said.
+      useCost:
+        type: bool
+        default: false
+        desc: >-
+          Count what is taken at the cost InvenTree has for it, rather than as free
+          (0.00). A part InvenTree has no cost for has no price then.
+      currency:
+        type: string
+        default: ""
+        desc: What to say 0.00 in, such as EUR. Your own currency unless said.
+
+  purchasing:
+    type: store
+    path: inventree.py
+    desc: The vendors InvenTree knows, at the prices it has for them. An order is a purchase order in InvenTree.
+    parameters:
+      role:
+        type: string
+        enum: [purchasing]
+        default: purchasing
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your InvenTree, such as https://inventree.example.com. Set by 'pc login', or
+          INVENTREE_API_HOST.
+      token:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          An API token of your InvenTree user. Set by 'pc login', or INVENTREE_API_TOKEN. Never set it in a
+          package.
+      placeOrders:
+        type: bool
+        default: false
+        desc: >-
+          Place the purchase orders 'pc supply order' makes. Left as drafts, for
+          you to review and send, unless said.
