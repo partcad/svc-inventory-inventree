@@ -162,6 +162,23 @@ def test_avail(ask, inventree, vendor, sku, count, available):
     assert said["available"] is available, said
 
 
+@pytest.mark.usefixtures("pieces")
+@pytest.mark.parametrize(
+    "vendor, sku, count, there",
+    [
+        ("mcmaster", "91290A113", 66, 65),  # 70 there, 5 of them for something else
+        ("mcmaster", "91290A113", 65, 65),  # enough
+        ("inventree", "91290A113", 1, 0),  # not InvenTree's number for it
+    ],
+)
+def test_too_few_are_said_how_many_there_are(ask, inventree, cart, vendor, sku, count, there):
+    said = ask("avail", STOCK, vendor=vendor, sku=sku, count=count)
+    assert (said["available"], said["pieces"]) == (count <= there, there), said
+    if there:
+        # And those can be had: the rest is the next supplier's.
+        assert ask("quote", STOCK, cart=cart((vendor, sku, there, 1)))["price"] == 0
+
+
 def test_a_location_holds_what_is_inside_it(ask, inventree):
     here = dict(STOCK, location="garage")
     assert ask("avail", here, vendor="inventree", sku="SCR-M3-8", count=35)["available"]
