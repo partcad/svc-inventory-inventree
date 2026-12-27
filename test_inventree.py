@@ -244,6 +244,24 @@ def test_an_order_nobody_answered_is_not_sent_again(ask, inventree, cart, system
     assert len(system.wrote) == 1
 
 
+def test_open(opened, inventree, system):
+    assert opened(STOCK) == {"url": URL + "/web/stock/"}
+    assert opened(BUY) == {"url": URL + "/web/purchasing/"}
+    assert system.asked == []  # nobody has to be asked for that
+    assert opened(STOCK, vendor="mcmaster", sku="91290A113") == {
+        "url": URL + "/web/part/1",
+        "message": "mcmaster 91290A113 is SCR-M3-8 in InvenTree",
+    }
+    said = opened(STOCK, vendor="mcmaster", sku="nope")
+    assert said["url"] == URL + "/web/stock/" and "nope" in said["message"]
+
+
+def test_open_wants_an_address_for_the_whole_and_a_token_for_a_part(opened, inventree):
+    assert opened(dict(STOCK, token="")) == {"url": URL + "/web/stock/"}
+    assert "pc login" in opened(dict(STOCK, token=""), vendor="mcmaster", sku="91290A113")["login"]
+    assert "pc login" in opened(dict(STOCK, url=""))["login"]
+
+
 def test_who_asks(ask, inventree, system):
     ask("avail", STOCK, vendor="inventree", sku="SCR-M3-8", count=1)
     assert {headers["Authorization"] for headers in system.headers} == {"Token inv-token"}

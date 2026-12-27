@@ -63,6 +63,15 @@ A part is looked up by the `vendor` and `sku` it declares:
 ordered once: what it made is looked for by its marker, and a second order of the same quote is
 refused.
 
+```shell
+pc supply open -p inventree:stock :my-robot
+```
+
+opens the part's page in InvenTree, in the browser `pc login` uses. **Find in...** on a part in
+PartCAD's editor extension does the same. Without a part, or with one InvenTree does not have, its
+Stock page opens, or its Purchasing page for `:purchasing`. This needs a PartCAD newer than
+0.10.152.
+
 ## Settings
 
 Enrich a provider in your package, and list that one among its suppliers:
@@ -102,7 +111,8 @@ the provider, the one `pc login` said.
 
 ## What it was checked against
 
-Run by hand against InvenTree 1.7.8, for everything in this README. Releases before 1.7 keep the
+Run by hand against InvenTree 1.7.8, for everything in this README but `pc supply open`, whose
+addresses were only held to the routes of InvenTree's demo server. Releases before 1.7 keep the
 stock history elsewhere: that is looked in as well, which the tests cover and no live server has.
 
 ## Tests

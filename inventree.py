@@ -68,6 +68,12 @@ class InvenTree(i.Inventory):
             if not page.get("results") or len(rows) >= int(page.get("count") or 0):
                 return rows
 
+    # -- where a person sees it --
+
+    def home(self):
+        """What is on the shelves, or who it is bought from. Nothing while there is no address."""
+        return self.base and "%s/web/%s/" % (self.base, "purchasing" if self.role == i.PURCHASING else "stock")
+
     # -- which part it is --
 
     def item_of(self, part):
@@ -328,5 +334,5 @@ class InvenTree(i.Inventory):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("login", "avail", "quote", "caps", "order"):
+if __name__ in ("login", "avail", "quote", "caps", "order", "open"):
     output = i.serve(InvenTree)
