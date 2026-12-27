@@ -69,8 +69,8 @@ pc supply open -p inventree:stock :my-robot
 
 opens the part's page in InvenTree, in the browser `pc login` uses. **Find in...** on a part in
 PartCAD's editor extension does the same. Without a part, or with one InvenTree does not have, its
-Stock page opens, or its Purchasing page for `:purchasing`. This needs a PartCAD newer than
-0.10.152.
+Stock page opens, or its Purchasing page for `:purchasing`. This needs a PartCAD that has
+`pc supply open`.
 
 ## Settings
 
